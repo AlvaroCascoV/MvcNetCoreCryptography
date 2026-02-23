@@ -1,7 +1,17 @@
+using Microsoft.EntityFrameworkCore;
+using MvcNetCoreCryptography.Data;
+using MvcNetCoreCryptography.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+/*************************AÑADIDO********************/
+string connectionString = builder.Configuration.GetConnectionString("SqlHospital");
+builder.Services.AddTransient<RepositoryUsuarios>();
+builder.Services.AddDbContext<UsuariosContext>(options =>
+    options.UseSqlServer(connectionString));
 
 var app = builder.Build();
 
